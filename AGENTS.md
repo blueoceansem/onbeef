@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Landing-page leads are inserted from the browser into `lead_submissions` (anon insert-only RLS) — simplest delivery with no private reads exposed.
+- Scroll entrance animations use the `.reveal` class + `useReveal` hook (src/hooks/use-reveal.ts) — one IntersectionObserver, honours reduced motion in CSS.
