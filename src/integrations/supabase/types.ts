@@ -18,29 +18,47 @@ export type Database = {
         Row: {
           acougue: string
           created_at: string
+          fbclid: string | null
           id: string
           lojas: string
           nome: string
           pedidos_mes: string
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          utm_term: string | null
           whatsapp: string
         }
         ComputedFields: never
         Insert: {
           acougue: string
           created_at?: string
+          fbclid?: string | null
           id?: string
           lojas: string
           nome: string
           pedidos_mes: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
           whatsapp: string
         }
         Update: {
           acougue?: string
           created_at?: string
+          fbclid?: string | null
           id?: string
           lojas?: string
           nome?: string
           pedidos_mes?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
           whatsapp?: string
         }
         Relationships: []

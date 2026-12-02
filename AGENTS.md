@@ -31,3 +31,4 @@ use the editor.
 
 - Landing-page leads are inserted from the browser into `lead_submissions` (anon insert-only RLS) — simplest delivery with no private reads exposed.
 - Scroll entrance animations use the `.reveal` class + `useReveal` hook (src/hooks/use-reveal.ts) — one IntersectionObserver, honours reduced motion in CSS.
+- Meta Pixel/GTM base code lives in __root.tsx head; events go through src/lib/tracking.ts trackPixel, never with form/personal data — single PageView per pathname avoids duplicates.

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { readAttribution, trackPixel } from "@/lib/tracking";
 
 const schema = z.object({
   nome: z.string().trim().min(2, "Informe seu nome").max(120),
@@ -28,12 +29,13 @@ export function LeadForm() {
     }
     setError("");
     setStatus("sending");
-    const { error: dbError } = await supabase.from("lead_submissions").insert(parsed.data);
+    const { error: dbError } = await supabase.from("lead_submissions").insert({ ...parsed.data, ...readAttribution(window.location.search) });
     if (dbError) {
       setStatus("error");
       setError("Não foi possível enviar agora. Tente novamente ou chame no WhatsApp.");
       return;
     }
+    trackPixel("Lead", { content_name: "LP Onbeef" });
     setStatus("done");
   }
 

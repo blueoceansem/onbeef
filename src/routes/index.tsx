@@ -1,3 +1,4 @@
+import { trackPixel } from "@/lib/tracking";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import {
@@ -53,6 +54,7 @@ function CTA({ href = "#contato", children, variant = "primary" }: { href?: stri
   }[variant];
   return (
     <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer"
+      onClick={href === WA ? () => trackPixel("Contact") : undefined}
       className={`group inline-flex items-center justify-center gap-2 rounded-lg px-7 py-4 text-sm font-bold uppercase tracking-wide transition hover:-translate-y-0.5 ${styles}`}>
       {children}
       <ArrowRight className="size-5 transition group-hover:translate-x-1" />
@@ -422,7 +424,7 @@ function Conversao() {
           <p className="mt-8 flex items-start gap-3 text-cream/80"><HeartHandshake className="mt-0.5 size-6 shrink-0 text-primary anim-float" />Sem fidelidade. Sem multa. Sem taxa por pedido. Conheça o sistema e tire suas dúvidas com nossa equipe.</p>
           <div className="mt-10 rounded-2xl border border-cream/10 bg-cream/5 p-6">
             <p className="font-bold text-cream">Prefere falar agora?</p>
-            <a href={WA} target="_blank" rel="noreferrer" className="group mt-3 inline-flex items-center gap-3 rounded-lg bg-whatsapp px-6 py-3.5 text-sm font-bold text-ink transition hover:-translate-y-0.5">
+            <a href={WA} target="_blank" rel="noreferrer" onClick={() => trackPixel("Contact")} className="group mt-3 inline-flex items-center gap-3 rounded-lg bg-whatsapp px-6 py-3.5 text-sm font-bold text-ink transition hover:-translate-y-0.5">
               <MessageCircle className="icon-hover size-5" /> Chame a Onbeef pelo WhatsApp.
             </a>
           </div>
@@ -510,7 +512,7 @@ function Index() {
         <Faq />
       </main>
       <Footer />
-      <a href={WA} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="fixed bottom-6 right-6 z-50 grid size-14 place-items-center rounded-full bg-whatsapp text-ink shadow-soft anim-pulse-ring">
+      <a href={WA} target="_blank" rel="noreferrer" onClick={() => trackPixel("Contact")} aria-label="WhatsApp" className="fixed bottom-6 right-6 z-50 grid size-14 place-items-center rounded-full bg-whatsapp text-ink shadow-soft anim-pulse-ring">
         <MessageCircle className="size-7" />
       </a>
     </div>

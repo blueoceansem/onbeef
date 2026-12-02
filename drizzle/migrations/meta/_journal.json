@@ -15,6 +15,13 @@
       "when": 1796246126134,
       "tag": "0001_tighten_lead_insert_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796251817737,
+      "tag": "0002_add_lead_utm_columns",
+      "breakpoints": true
     }
   ]
 }
