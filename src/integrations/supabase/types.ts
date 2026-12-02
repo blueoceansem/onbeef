@@ -24,6 +24,7 @@ export type Database = {
           pedidos_mes: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           acougue: string
           created_at?: string
