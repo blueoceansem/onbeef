@@ -1,9 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
-import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { sendLeadToMake } from "@/lib/lead-webhook.functions";
 import { readAttribution, trackPixel, trackQualifiedLead } from "@/lib/tracking";
 
 const schema = z.object({
@@ -18,7 +16,6 @@ const field =
   "w-full rounded-lg border border-input bg-background px-4 py-3.5 text-sm text-foreground outline-hidden transition focus:border-primary focus:ring-3 focus:ring-primary/20";
 
 export function LeadForm() {
-  const forwardLead = useServerFn(sendLeadToMake);
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -40,7 +37,14 @@ export function LeadForm() {
       return;
     }
     setStatus("done");
-    void forwardLead({ data: lead }).catch(() => {});
+    void fetch("https://hook.us1.make.com/o5hept6kbc4r0gnenbtk75ovc73juugt", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(lead),
+      keepalive: true,
+    }).catch(() => {
+      // Make delivery must not change the result of a successful database insert.
+    });
     trackPixel("Lead", { content_name: "LP Onbeef" });
     if (lead.pedidos_mes !== "Até 100") {
       trackQualifiedLead(lead.pedidos_mes, lead.lojas);
