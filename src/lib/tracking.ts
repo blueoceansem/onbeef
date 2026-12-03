@@ -24,3 +24,9 @@ export function trackPixel(event: "PageView" | "Lead" | "Contact", params?: Reco
   if (params) window.fbq("track", event, params);
   else window.fbq("track", event);
 }
+
+/** Sends only business-size categories to Meta. */
+export function trackQualifiedLead(pedidos_mes: string, lojas: string) {
+  if (typeof window === "undefined" || typeof window.fbq !== "function") return;
+  window.fbq("trackCustom", "LeadQualificado", { pedidos_mes, lojas });
+}
