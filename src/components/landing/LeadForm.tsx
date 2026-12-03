@@ -46,7 +46,7 @@ export function LeadForm() {
       // Make delivery must not change the result of a successful database insert.
     });
     trackPixel("Lead", { content_name: "LP Onbeef" });
-    if (lead.pedidos_mes !== "Até 100") {
+    if (lead.pedidos_mes !== "Até 150") {
       trackQualifiedLead(lead.pedidos_mes, lead.lojas);
     }
   }
@@ -82,8 +82,8 @@ export function LeadForm() {
           Quantidade média de pedidos de delivery por mês
           <select name="pedidos_mes" className={field} defaultValue="">
             <option value="" disabled>Selecione</option>
-            <option>Até 100</option>
-            <option>101 a 300</option>
+            <option>Até 150</option>
+            <option>151 a 300</option>
             <option>301 a 1.000</option>
             <option>Mais de 1.000</option>
           </select>
