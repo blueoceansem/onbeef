@@ -22,6 +22,13 @@
       "when": 1796251817737,
       "tag": "0002_add_lead_utm_columns",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796321505156,
+      "tag": "0003_allow_new_lead_order_ranges",
+      "breakpoints": true
     }
   ]
 }
